@@ -13,6 +13,7 @@
 - [x] Keep application behavior and state in Rust; no handwritten JavaScript.
 - [ ] Verify a complete clean Rust/WASM build on a deployment environment.
 - [ ] Measure generated bundle size and mobile loading on representative devices.
+- [x] Add a static fallback for failed CSR/WASM startup; browser verification remains pending.
 
 ## M2 — Information architecture and design
 - [x] Implement exactly two primary views: **Utama** and **Mapel Ujian**.
@@ -24,6 +25,7 @@
 
 ## M3 — Implementation
 - [x] Implement the primary interface and schedule rendering in Rust/Leptos.
+- [x] Add a static HTML fallback so core hub and schedule information survives a failed CSR/WASM load.
 - [x] Add compile-time validation for ISO dates, real calendar dates, weekdays, ordering, and duplicate subjects per day.
 - [x] Add explicit unverified-link states to both hubs.
 - [ ] Add external destinations only after authoritative URLs are supplied and verified.
