@@ -8,13 +8,13 @@ Ujian-Hub is a static Leptos CSR application. Trunk compiles Rust to WebAssembly
 
 - Framework preset: Other / no framework preset
 - Root directory: repository root
-- Install command: `. /rust/env && rustup target add wasm32-unknown-unknown && cargo +stable install --locked trunk --version 0.22.2`
+- Install command: `. /rust/env && rustup target add wasm32-unknown-unknown && sh scripts/install-trunk.sh`
 - Build command: `. /rust/env && trunk build --release`
 - Output directory: `dist`
 - Git connection: not linked yet; this first Preview is uploaded as a source snapshot from the GitHub repository.
 - Production branch: not configured until the repository is connected.
 
-The Rust install step is required because Vercel's generic static hosting does not itself compile Rust. The Vercel build image exposes its Rust environment through `/rust/env`; source it before invoking Rust tools. Trunk is pinned to `0.22.2` so CI and Vercel use the same builder version.
+The Rust install step is required because Vercel's generic static hosting does not itself compile Rust. The Vercel build image exposes its Rust environment through `/rust/env`; source it before invoking Rust tools. Trunk is pinned to `0.22.2` and downloaded from the official release with SHA-256 verification by `scripts/install-trunk.sh`, so CI and Vercel use the same builder binary.
 
 ## Routing and response headers
 
