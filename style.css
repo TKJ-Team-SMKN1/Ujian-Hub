@@ -48,6 +48,7 @@ button, a { font: inherit; }
 .skip-link:focus-visible { transform: translateY(0); }
 
 #main-content { scroll-margin-top: 1rem; }
+#main-content:focus { outline: 3px solid var(--accent); outline-offset: 6px; }
 
 .brand { display: inline-flex; align-items: center; gap: 12px; color: inherit; text-decoration: none; }
 .brand-mark {
@@ -81,7 +82,7 @@ button, a { font: inherit; }
 .tab-index { font-size: .7rem; opacity: .75; }
 
 .tab-panel[hidden] { display: none; }
-.section-heading { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 22px; }
+.section-heading { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 16px; margin-bottom: 22px; }
 .section-heading h2 { margin: 7px 0 0; font-size: clamp(1.6rem, 4vw, 2.25rem); letter-spacing: -.04em; }
 .section-count { color: var(--muted); font-size: .7rem; letter-spacing: .12em; white-space: nowrap; padding-bottom: 7px; }
 
@@ -125,10 +126,18 @@ button, a { font: inherit; }
   .hero { padding: 54px 0 30px; }
   .tab-list { margin-bottom: 26px; }
   .tab-button { min-height: 48px; font-size: .86rem; }
+  .tab-index { display: none; }
   .hub-grid { grid-template-columns: 1fr; }
   .hub-card { min-height: 235px; }
   .schedule-day { grid-template-columns: 1fr; gap: 12px; padding: 16px; }
   .site-footer { flex-direction: column; }
+}
+
+@media (max-width: 360px) {
+  .tab-list { gap: 5px; padding: 5px; }
+  .tab-button { padding-inline: 6px; font-size: .8rem; }
+  .section-heading { align-items: start; }
+  .section-count { white-space: normal; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
