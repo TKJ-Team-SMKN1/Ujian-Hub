@@ -136,6 +136,8 @@ button, a { font: inherit; }
 .panel-footnote { margin: 20px 0 0; color: var(--muted); font-size: .78rem; line-height: 1.6; }
 
 .schedule-intro { margin: -6px 0 22px; }
+.fallback-section { margin-bottom: 48px; }
+.fallback-section:last-of-type { margin-bottom: 0; }
 .schedule-list { display: grid; gap: 10px; }
 .schedule-day {
   display: grid; grid-template-columns: minmax(150px, .7fr) 1.6fr; gap: 20px;
