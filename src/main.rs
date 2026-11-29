@@ -77,16 +77,14 @@ fn App() -> impl IntoView {
                     </p>
                 </section>
 
-                <nav class="tab-list" role="tablist" aria-label="Navigasi utama">
+                <nav class="tab-list" aria-label="Navigasi utama">
                     <button
                         class="tab-button"
                         class:active=move || active_tab.get() == Tab::Utama
                         id="tab-utama"
                         type="button"
-                        role="tab"
                         aria-controls="panel-utama"
-                        aria-selected=move || active_tab.get() == Tab::Utama
-                        tabindex=move || if active_tab.get() == Tab::Utama { "0" } else { "-1" }
+                        aria-pressed=move || active_tab.get() == Tab::Utama
                         on:click=move |_| set_active_tab.set(Tab::Utama)
                     >
                         <span class="tab-index">"01"</span>
@@ -97,10 +95,8 @@ fn App() -> impl IntoView {
                         class:active=move || active_tab.get() == Tab::Mapel
                         id="tab-mapel"
                         type="button"
-                        role="tab"
                         aria-controls="panel-mapel"
-                        aria-selected=move || active_tab.get() == Tab::Mapel
-                        tabindex=move || if active_tab.get() == Tab::Mapel { "0" } else { "-1" }
+                        aria-pressed=move || active_tab.get() == Tab::Mapel
                         on:click=move |_| set_active_tab.set(Tab::Mapel)
                     >
                         <span class="tab-index">"02"</span>
@@ -111,7 +107,6 @@ fn App() -> impl IntoView {
                 <section
                     id="panel-utama"
                     class="tab-panel"
-                    role="tabpanel"
                     aria-labelledby="tab-utama"
                     hidden=move || active_tab.get() != Tab::Utama
                 >
@@ -154,7 +149,6 @@ fn App() -> impl IntoView {
                 <section
                     id="panel-mapel"
                     class="tab-panel"
-                    role="tabpanel"
                     aria-labelledby="tab-mapel"
                     hidden=move || active_tab.get() != Tab::Mapel
                 >
