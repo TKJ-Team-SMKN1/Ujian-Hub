@@ -11,7 +11,8 @@ Ujian-Hub is a static Leptos CSR application. Trunk compiles Rust to WebAssembly
 - Install command: `. /rust/env && rustup target add wasm32-unknown-unknown && cargo +stable install --locked trunk --version 0.22.2`
 - Build command: `. /rust/env && trunk build --release`
 - Output directory: `dist`
-- Production branch: `main`
+- Git connection: not linked yet; this first Preview is uploaded as a source snapshot from the GitHub repository.
+- Production branch: not configured until the repository is connected.
 
 The Rust install step is required because Vercel's generic static hosting does not itself compile Rust. The Vercel build image exposes its Rust environment through `/rust/env`; source it before invoking Rust tools. Trunk is pinned to `0.22.2` so CI and Vercel use the same builder version.
 
@@ -32,3 +33,7 @@ No Content Security Policy is set until the generated Trunk bootstrap and WebAss
 5. Promote to Production only after the preview checks and school content review are complete.
 
 CI status is evidence, not the sole release authority. A failed or unavailable CI run must be diagnosed, but development and manual verification can continue independently. Never describe a build or accessibility check as passed without its actual result.
+
+## Git integration status
+
+The Vercel project is currently not linked to GitHub. The initial Preview deployment is a source-file snapshot tied to the recorded repository commit. This avoids an automatic Production deployment while the first build and browser checks are pending. Once Preview is accepted, connect the GitHub repository in Vercel and set `main` as the production branch to enable normal commit-driven deployments.
