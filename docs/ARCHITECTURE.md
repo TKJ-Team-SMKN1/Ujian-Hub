@@ -42,7 +42,7 @@ This tab is informational only. It does not search for exam links, scrape destin
 | Browser target | `wasm32-unknown-unknown` |
 | Build/dev server | Trunk |
 | Styling | Plain local CSS |
-| Hosting | Static hosting; Netlify configuration included |
+| Hosting | Static hosting; Vercel only (automatic Git deployments disabled during development) |
 | Data | Compile-time/static data; no runtime database |
 
 The official Leptos guide documents CSR with Trunk and a release build that produces static files in `dist/`: https://book.leptos.dev/deployment/csr.html
