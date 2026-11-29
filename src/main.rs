@@ -172,9 +172,7 @@ const _: () = {
         assert!(weekday_matches(day.iso_date, day.weekday));
 
         if day_index > 0 {
-            assert!(
-                date_key(EXAM_DAYS[day_index - 1].iso_date) < date_key(day.iso_date)
-            );
+            assert!(date_key(EXAM_DAYS[day_index - 1].iso_date) < date_key(day.iso_date));
         }
 
         let mut subject_index = 0;
@@ -183,9 +181,10 @@ const _: () = {
 
             let mut other_index = subject_index + 1;
             while other_index < day.subjects.len() {
-                assert!(
-                    !same_text(day.subjects[subject_index], day.subjects[other_index])
-                );
+                assert!(!same_text(
+                    day.subjects[subject_index],
+                    day.subjects[other_index]
+                ));
                 other_index += 1;
             }
 
