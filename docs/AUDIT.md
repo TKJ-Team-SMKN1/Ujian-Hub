@@ -111,3 +111,11 @@ WCAG 2.2 AA is not declared until automated and manual checks have been complete
 ## 10. WebAssembly release metadata
 
 The first Vercel Preview build completed, but Trunk reported that `strip = true` removed the Wasm `target_features` custom section used by wasm-bindgen for feature detection. The release profile now uses `strip = "debuginfo"` to avoid stripping that metadata. Rebuild and inspect the final Trunk output before any Production promotion.
+
+
+## 11. Final Preview build review — 29 November 2026
+
+- Vercel Preview deployment `dpl_2MZAXq5snGd36wrFzvE2qz1UhyuU` reached `READY` from commit `eda62648e554126f110ffe5395a96b39a62b3bac`.
+- The optimized Rust/WASM build completed successfully in Vercel. The previous wasm-bindgen warning about a missing `target_features` custom section did not recur after changing the release profile to `strip = "debuginfo"`.
+- This verifies the static build and deployment pipeline only. Browser-level checks of the protected Preview, HTTP headers, WASM MIME, asset behavior, keyboard/screen-reader interaction, 320 CSS px reflow, and forced colors remain outstanding.
+- The Preview is SSO-protected and the Vercel project is not yet linked to GitHub. It is a source snapshot, not an automatic commit deployment. Production promotion has not been performed.
