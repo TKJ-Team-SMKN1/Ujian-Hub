@@ -60,19 +60,50 @@ const EXAM_DAYS: &[ExamDay] = &[
 ];
 
 
+const fn date_key(value: &str) -> u32 {
+    let bytes = value.as_bytes();
+    assert!(bytes.len() == 10);
+    assert!(bytes[4] == b'-' && bytes[7] == b'-');
+
+    let mut key = 0;
+    let mut index = 0;
+    while index < bytes.len() {
+        if index != 4 && index != 7 {
+            assert!(bytes[index] >= b'0' && bytes[index] <= b'9');
+            key = key * 10 + (bytes[index] - b'0') as u32;
+        }
+        index += 1;
+    }
+    key
+}
+
+const fn same_text(left: &str, right: &str) -> bool {
+    let left_bytes = left.as_bytes();
+    let right_bytes = right.as_bytes();
+    if left_bytes.len() != right_bytes.len() {
+        return false;
+    }
+
+    let mut index = 0;
+    while index < left_bytes.len() {
+        if left_bytes[index] != right_bytes[index] {
+            return false;
+        }
+        index += 1;
+    }
+    true
+}
+
 // Compile-time data checks: invalid schedule records must fail the Rust build.
 const _: () = {
     let mut day_index = 0;
     while day_index < EXAM_DAYS.len() {
         let day = &EXAM_DAYS[day_index];
 
-        assert!(day.iso_date.len() == 10);
-        assert!(day.iso_date.as_bytes()[4] == b'-');
-        assert!(day.iso_date.as_bytes()[7] == b'-');
         assert!(!day.subjects.is_empty());
 
         if day_index > 0 {
-            assert!(EXAM_DAYS[day_index - 1].iso_date < day.iso_date);
+            assert!(date_key(EXAM_DAYS[day_index - 1].iso_date) < date_key(day.iso_date));
         }
 
         let mut subject_index = 0;
@@ -81,7 +112,7 @@ const _: () = {
 
             let mut other_index = subject_index + 1;
             while other_index < day.subjects.len() {
-                assert!(day.subjects[subject_index] != day.subjects[other_index]);
+                assert!(!same_text(day.subjects[subject_index], day.subjects[other_index]));
                 other_index += 1;
             }
 
