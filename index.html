@@ -11,6 +11,7 @@
   </head>
   <body>
     <div id="app-root">
+      <div id="static-fallback">
       <div class="app-shell">
         <a class="skip-link" href="#fallback-main">"Lewati ke konten utama"</a>
         <header class="site-header">
@@ -24,7 +25,7 @@
           <span class="session-label">SEMESTER GANJIL 2026/2027</span>
         </header>
 
-        <main id="fallback-main">
+        <main id="fallback-main" tabindex="-1">
           <section class="hero" aria-labelledby="fallback-title">
             <p class="eyebrow">PUSAT INFORMASI ASESMEN</p>
             <h1 id="fallback-title">Informasi ujian SMKN 1 Mandau.</h1>
@@ -117,6 +118,7 @@
           <span>HUB UJIAN SMKN 1 MANDAU</span>
           <span>Informasi • Navigasi • Pendidikan</span>
         </footer>
+      </div>
       </div>
     </div>
     <noscript>
