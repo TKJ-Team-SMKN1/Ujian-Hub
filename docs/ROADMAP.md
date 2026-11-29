@@ -39,8 +39,8 @@
 ## M5 — Deployment
 - [x] Set Vercel as the sole hosting target; remove Netlify configuration.
 - [x] Add Vercel response-header configuration and deployment documentation.
-- [ ] Create and validate a Vercel Preview deployment.
-- [ ] Verify WASM MIME, asset 404 behavior, cache headers, and browser loading.
+- [x] Create a Vercel Preview deployment; the Rust/WASM release build completed successfully.
+- [ ] Verify deployed WASM MIME, asset 404 behavior, cache headers, and browser loading (Preview is protected by Vercel SSO, so this requires an authenticated browser session).
 - [ ] Promote to Production after Preview and content verification.
 
 ## Working rule
