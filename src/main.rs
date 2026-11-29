@@ -59,6 +59,39 @@ const EXAM_DAYS: &[ExamDay] = &[
     },
 ];
 
+
+// Compile-time data checks: invalid schedule records must fail the Rust build.
+const _: () = {
+    let mut day_index = 0;
+    while day_index < EXAM_DAYS.len() {
+        let day = &EXAM_DAYS[day_index];
+
+        assert!(day.iso_date.len() == 10);
+        assert!(day.iso_date.as_bytes()[4] == b'-');
+        assert!(day.iso_date.as_bytes()[7] == b'-');
+        assert!(!day.subjects.is_empty());
+
+        if day_index > 0 {
+            assert!(EXAM_DAYS[day_index - 1].iso_date < day.iso_date);
+        }
+
+        let mut subject_index = 0;
+        while subject_index < day.subjects.len() {
+            assert!(!day.subjects[subject_index].is_empty());
+
+            let mut other_index = subject_index + 1;
+            while other_index < day.subjects.len() {
+                assert!(day.subjects[subject_index] != day.subjects[other_index]);
+                other_index += 1;
+            }
+
+            subject_index += 1;
+        }
+
+        day_index += 1;
+    }
+};
+
 #[component]
 fn App() -> impl IntoView {
     let (active_tab, set_active_tab) = signal(Tab::Utama);
