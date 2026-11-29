@@ -57,3 +57,14 @@ These papers were retrieved through biomedical literature indexing. They are use
 - Keep subject names and dates readable on small screens; allow text to wrap rather than clipping.
 - Avoid using diagnosis labels, behavioral tracking, or inferred disability profiles. The portal needs no health data.
 - Validate these hypotheses with task-based usability sessions. Literature from mobile learning, assistive technology, or healthcare cannot substitute for testing this specific portal.
+
+
+## 29 November 2026 — CSR resilience, Trunk assets, and font delivery
+
+- The official Leptos CSR guide confirms that Trunk emits static build artifacts into `dist/`; the app can remain statically hosted without introducing a server runtime: https://book.leptos.dev/deployment/csr.html
+- The Leptos book explicitly documents the CSR trade-off: content is not rendered until the JavaScript loader and WASM bundle load. It recommends SSR or graceful-degradation techniques where a blank screen is unacceptable: https://book.leptos.dev/csr_wrapping_up.html
+- This project retains CSR and adds a static HTML fallback in `index.html`. Rust mounts into `#app-root`, clears the fallback only after the WASM entrypoint executes, and then mounts the interactive Leptos view. If the app bundle fails to load, the two hub categories and the subject/date schedule remain readable.
+- Trunk's asset guide documents `data-trunk rel="copy-dir"` for copying static directories, while the current project uses the default public asset directory for self-hosted fonts: https://trunk-rs.github.io/trunk/guide/assets/index.html
+- web.dev recommends using font preloads selectively: they improve discovery but can compete with other critical resources. The HTML shell now preloads only the primary Bogle face; Hegarty and Westernic are discovered through the local stylesheet. The three files remain self-hosted and use `font-display: swap`: https://web.dev/learn/performance/optimize-web-fonts
+
+These changes improve graceful degradation and reduce speculative font downloads. They do not establish performance scores or WCAG conformance; rendered browser and constrained-device testing remains required.
