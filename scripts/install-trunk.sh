@@ -2,8 +2,8 @@
 set -eu
 
 TRUNK_VERSION="0.22.2"
-TRUNK_ARCHIVE="trunk-x86_64-unknown-linux-gnu.tar.gz"
-TRUNK_SHA256="26fca8a9952e46cd7d8b8b9a2e2c1786c090fc14b8e10b6678ab4d0f9f1a385f"
+TRUNK_ARCHIVE="trunk-x86_64-unknown-linux-musl.tar.gz"
+TRUNK_SHA256="4a90216d93c553f3d8b7401fce0dee588e0fb1eb1c6a379ebac81fabe820f25b"
 DOWNLOAD_URL="https://github.com/trunk-rs/trunk/releases/download/v${TRUNK_VERSION}/${TRUNK_ARCHIVE}"
 TMP_DIR="${TMPDIR:-/tmp}/ujian-hub-trunk-${TRUNK_VERSION}"
 CARGO_BIN="${CARGO_HOME:-$HOME/.cargo}/bin"
