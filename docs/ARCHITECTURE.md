@@ -61,7 +61,7 @@ Target: at least 99% Rust among authored application logic/source files, measure
 
 `trunk build --release` creates the deployable `dist/` directory. The host serves static files; there is no application server or database.
 
-CSR trade-off: the initial HTML shell does not contain the rendered app content; the browser must load the generated JavaScript loader and WASM module before Leptos renders the UI. Test this carefully on low-end phones and slower connections. A `noscript` notice is included, but it is not a substitute for a rendered fallback.
+CSR trade-off: the browser must load the generated JavaScript loader and WASM module before Leptos can provide the interactive view. The HTML shell therefore includes a static fallback with both hub categories and the full subject/date schedule. Rust mounts into `#app-root` and clears that fallback only after the WASM entrypoint executes. If JS/WASM fails, the basic information remains available. This does not make the tabs interactive without WASM, but it avoids an empty page.
 
 ## 6. Content model
 
