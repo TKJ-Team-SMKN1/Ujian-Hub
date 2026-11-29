@@ -2,7 +2,7 @@
 
 A Rust-first static portal for exam navigation and schedule information at SMK Negeri 1 Mandau.
 
-> **Project status:** Initial Rust/WASM UI scaffold committed; CI build verification in progress.  
+> **Project status:** Rust/Leptos CSR implementation and accessibility hardening in progress; Vercel Preview deployment is the next release check. No production deployment is claimed.  
 > **Repository:** [TKJ-Team-SMKN1/Ujian-Hub](https://github.com/TKJ-Team-SMKN1/Ujian-Hub)
 
 ## Product structure
@@ -42,7 +42,7 @@ Build the static site:
 trunk build --release
 ```
 
-The output in `dist/` can be deployed to a static host. Vercel build configuration is included in `Vercel.toml`.
+The output in `dist/` can be deployed to a static host. Vercel response headers are configured in `vercel.json`; build and deployment settings are documented in [Vercel deployment notes](docs/DEPLOYMENT.md).
 
 ## Source of truth
 
@@ -57,6 +57,8 @@ Do not infer missing subjects, dates, class assignments, or destination URLs. Se
 - [Architecture decisions](docs/ARCHITECTURE.md)
 - [Schedule source notes](docs/SCHEDULE.md)
 - [Roadmap](docs/ROADMAP.md)
+- [Accessibility and learning-interface research](docs/RESEARCH.md)
+- [Vercel deployment notes](docs/DEPLOYMENT.md)
 
 ## License
 
