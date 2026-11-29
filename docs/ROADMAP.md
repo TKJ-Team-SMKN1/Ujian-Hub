@@ -39,9 +39,14 @@
 ## M5 — Deployment
 - [x] Set Vercel as the sole hosting target; remove Netlify configuration.
 - [x] Add Vercel response-header configuration and deployment documentation.
+- [x] Disable automatic Vercel Git deployments during active development.
 - [x] Create a Vercel Preview deployment; the Rust/WASM release build completed successfully.
 - [ ] Verify deployed WASM MIME, asset 404 behavior, cache headers, and browser loading (Preview is protected by Vercel SSO, so this requires an authenticated browser session).
 - [ ] Promote to Production after Preview and content verification.
+
+## Deployment freeze
+
+Automatic Git-triggered deployments are disabled globally through `git.deploymentEnabled: false` in the root `vercel.json`. This is a hosting-side deployment control only; GitHub Actions CI continues to run on pushes and pull requests. Do not run manual, CLI, API, or dashboard deployments until explicitly authorized. The existing Preview is a historical snapshot and must not be treated as a live build of current `main`.
 
 ## Working rule
 
