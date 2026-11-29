@@ -58,3 +58,32 @@ The student-facing subject list is recorded separately in [SCHEDULE.md](SCHEDULE
 ## 7. Audit rule
 
 Separate facts taken from source documents from implementation recommendations. If a source does not support a detail, mark it unknown and request verification rather than silently filling the gap.
+
+
+## 8. WCAG 2.2 implementation review — 29 November 2026
+
+This is an implementation review, not a conformance claim.
+
+| Area | Current implementation | Review status |
+|---|---|---|
+| 2.1.1 Keyboard (A) | Tab selectors are native buttons; keyboard activation is provided by the browser | Implemented; manual keyboard test pending |
+| 2.4.1 Bypass Blocks (A) | Skip link targets the main landmark; main is programmatically focusable | Implemented; manual test pending |
+| 2.4.3 Focus Order (A) | DOM order follows header, view selector, active panel, footer; inactive panel uses hidden | Review pending |
+| 1.4.3 Contrast (AA) | Dark palette and muted text require measured contrast checks for every state | Not yet verified |
+| 2.4.7 Focus Visible (AA) | Explicit 3px focus-visible outline; forced-colors override | Implemented; contrast/manual test pending |
+| 2.4.11 Focus Not Obscured (Minimum) (AA) | No fixed overlay; main target has scroll margin | Manual viewport test pending |
+| 2.5.8 Target Size (Minimum) (AA) | View selector buttons are at least 48px high | Meets size dimension; spacing and all controls still require review |
+| 1.3.1 Info and Relationships (A) | Landmarks, headings, labelled sections, list semantics, and machine-readable dates | Implemented; screen-reader review pending |
+| 2.2.2 Pause, Stop, Hide (A) | No auto-updating or auto-moving content | No applicable moving content |
+| 2.3.3 Animation from Interactions (AAA) | Motion is limited and reduced-motion preference is respected | Additional safeguard, not an AA requirement |
+
+### Manual verification still required
+
+- Keyboard-only: Tab and Shift+Tab through the page; activate both view buttons with Enter and Space; verify the active view and focus remain understandable.
+- Screen reader: verify the skip link, main landmark, view selector, expanded state, region labels, headings, date semantics, and subject lists.
+- Zoom/reflow: 200% and 400% zoom, 320 CSS px viewport, portrait and landscape.
+- Contrast: calculate text and non-text contrast for default, active, hover, focus, and status states; do not infer compliance from appearance.
+- Forced colors: confirm focus and active-view states remain distinguishable.
+- Mobile: touch-target spacing and page reflow on a small Android viewport.
+
+WCAG 2.2 AA is not declared until automated and manual checks have been completed and documented.
