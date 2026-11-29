@@ -7,11 +7,120 @@
     <meta name="description" content="Portal informasi Hub Ujian dan daftar mata pelajaran ujian SMK Negeri 1 Mandau." />
     <title>HUB UJIAN — SMKN 1 MANDAU</title>
     <link rel="preload" href="/fonts/BBH%20Sans/BBHSansBogle-Regular.ttf" as="font" type="font/ttf" crossorigin />
-    <link rel="preload" href="/fonts/BBH%20Sans/BBHSansHegarty-Regular.ttf" as="font" type="font/ttf" crossorigin />
-    <link rel="preload" href="/fonts/Westernic/westernic.otf" as="font" type="font/otf" crossorigin />
     <link data-trunk rel="css" href="style.css" />
   </head>
   <body>
-    <noscript>Website ini memerlukan JavaScript untuk menjalankan aplikasi WebAssembly.</noscript>
+    <div id="app-root">
+      <div class="app-shell">
+        <a class="skip-link" href="#fallback-main">"Lewati ke konten utama"</a>
+        <header class="site-header">
+          <a class="brand" href="/" aria-label="HUB UJIAN SMKN 1 MANDAU">
+            <span class="brand-mark" aria-hidden="true">UH</span>
+            <span class="brand-copy">
+              <strong>HUB UJIAN</strong>
+              <small>SMK NEGERI 1 MANDAU</small>
+            </span>
+          </a>
+          <span class="session-label">SEMESTER GANJIL 2026/2027</span>
+        </header>
+
+        <main id="fallback-main">
+          <section class="hero" aria-labelledby="fallback-title">
+            <p class="eyebrow">PUSAT INFORMASI ASESMEN</p>
+            <h1 id="fallback-title">Informasi ujian SMKN 1 Mandau.</h1>
+            <p class="hero-description">
+              Halaman informasi dasar tetap tersedia apabila aplikasi interaktif belum dapat dimuat.
+            </p>
+          </section>
+
+          <section class="fallback-section" aria-labelledby="fallback-hub-title">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">PILIH KATEGORI</p>
+                <h2 id="fallback-hub-title">Hub Ujian</h2>
+              </div>
+              <span class="section-count">02 KATEGORI</span>
+            </div>
+            <div class="hub-grid">
+              <article class="hub-card">
+                <div class="card-symbol" aria-hidden="true">01</div>
+                <p class="card-kicker">ASESMEN UMUM</p>
+                <h3>Hub Ujian Mata Pelajaran</h3>
+                <p>Pusat tautan ujian untuk mata pelajaran umum.</p>
+                <div class="empty-note">
+                  <span class="status-dot" aria-hidden="true"></span>
+                  <span>Tautan menunggu verifikasi sumber.</span>
+                </div>
+              </article>
+              <article class="hub-card vocational">
+                <div class="card-symbol" aria-hidden="true">02</div>
+                <p class="card-kicker">ASESMEN KOMPETENSI</p>
+                <h3>Hub Ujian Kejuruan</h3>
+                <p>Pusat tautan ujian untuk mata pelajaran kejuruan.</p>
+                <div class="empty-note">
+                  <span class="status-dot" aria-hidden="true"></span>
+                  <span>Tautan menunggu verifikasi sumber.</span>
+                </div>
+              </article>
+            </div>
+            <p class="panel-footnote">Tautan hanya ditampilkan setelah alamat sumber diperiksa.</p>
+          </section>
+
+          <section class="fallback-section" aria-labelledby="fallback-schedule-title">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">KALENDER ASESMEN</p>
+                <h2 id="fallback-schedule-title">Daftar Mapel Ujian</h2>
+              </div>
+              <span class="section-count">7 HARI UJIAN</span>
+            </div>
+            <p class="schedule-intro">
+              Daftar mata pelajaran berdasarkan jadwal Ujian Semester Ganjil Tahun Pelajaran 2026/2027.
+            </p>
+            <div class="schedule-list">
+              <article class="schedule-day">
+                <div class="date-block"><span class="weekday">Senin</span><time datetime="2026-11-30"><strong>30 November 2026</strong></time></div>
+                <ul class="subject-list"><li>Pendidikan Agama</li><li>ABM</li><li>Pendidikan Pancasila</li></ul>
+              </article>
+              <article class="schedule-day">
+                <div class="date-block"><span class="weekday">Selasa</span><time datetime="2026-12-01"><strong>1 Desember 2026</strong></time></div>
+                <ul class="subject-list"><li>Bahasa Indonesia</li><li>Matematika</li></ul>
+              </article>
+              <article class="schedule-day">
+                <div class="date-block"><span class="weekday">Rabu</span><time datetime="2026-12-02"><strong>2 Desember 2026</strong></time></div>
+                <ul class="subject-list"><li>Sejarah Indonesia</li><li>Bahasa Inggris</li></ul>
+              </article>
+              <article class="schedule-day">
+                <div class="date-block"><span class="weekday">Kamis</span><time datetime="2026-12-03"><strong>3 Desember 2026</strong></time></div>
+                <ul class="subject-list"><li>PJOK</li><li>BMR</li></ul>
+              </article>
+              <article class="schedule-day">
+                <div class="date-block"><span class="weekday">Jumat</span><time datetime="2026-12-04"><strong>4 Desember 2026</strong></time></div>
+                <ul class="subject-list"><li>Seni Budaya</li><li>KIW</li><li>Informatika</li><li>MPP</li></ul>
+              </article>
+              <article class="schedule-day">
+                <div class="date-block"><span class="weekday">Sabtu</span><time datetime="2026-12-05"><strong>5 Desember 2026</strong></time></div>
+                <ul class="subject-list"><li>DDPK</li><li>KK</li><li>IPAS</li><li>Pendidikan Agama</li></ul>
+              </article>
+              <article class="schedule-day">
+                <div class="date-block"><span class="weekday">Senin</span><time datetime="2026-12-07"><strong>7 Desember 2026</strong></time></div>
+                <ul class="subject-list"><li>KKA</li></ul>
+              </article>
+            </div>
+            <p class="panel-footnote">
+              Tampilan dasar ini tidak memerlukan interaksi. Aplikasi interaktif akan menggantikannya setelah WebAssembly berhasil dimuat.
+            </p>
+          </section>
+        </main>
+
+        <footer class="site-footer">
+          <span>HUB UJIAN SMKN 1 MANDAU</span>
+          <span>Informasi • Navigasi • Pendidikan</span>
+        </footer>
+      </div>
+    </div>
+    <noscript>
+      <p class="app-shell panel-footnote">JavaScript diperlukan untuk tampilan tab interaktif. Informasi dasar dan jadwal tetap tersedia di halaman ini.</p>
+    </noscript>
   </body>
 </html>
