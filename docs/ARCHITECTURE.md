@@ -100,3 +100,8 @@ Do not add destination URLs to subject schedule records. Do not store credential
 4. Test mobile layout and load behavior on constrained hardware.
 5. Add only source-verified exam destinations.
 6. Deploy a preview before production.
+
+
+## Static hosting target — Vercel
+
+The application is a Rust/Leptos CSR bundle compiled by Trunk. Vercel serves the generated `dist/` directory as static assets; there is no application server, API, or database. The deployment configuration and release checks are documented in [DEPLOYMENT.md](DEPLOYMENT.md). No handwritten JavaScript is part of the application source; Trunk's generated loader glue is build output.
