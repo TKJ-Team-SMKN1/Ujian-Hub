@@ -66,24 +66,34 @@ This is an implementation review, not a conformance claim.
 
 | Area | Current implementation | Review status |
 |---|---|---|
-| 2.1.1 Keyboard (A) | Tab selectors are native buttons; keyboard activation is provided by the browser | Implemented; manual keyboard test pending |
+| 2.1.1 Keyboard (A) | View selectors are native toggle buttons with `aria-pressed`; keyboard activation is provided by the browser | Implemented; manual keyboard test pending |
 | 2.4.1 Bypass Blocks (A) | Skip link targets the main landmark; main is programmatically focusable | Implemented; manual test pending |
 | 2.4.3 Focus Order (A) | DOM order follows header, view selector, active panel, footer; inactive panel uses hidden | Review pending |
-| 1.4.3 Contrast (AA) | Dark palette and muted text require measured contrast checks for every state | Not yet verified |
-| 2.4.7 Focus Visible (AA) | Explicit 3px focus-visible outline; forced-colors override | Implemented; contrast/manual test pending |
+| 1.4.3 Contrast (AA) | Measured solid-color pairs: muted on surface 7.28:1; muted on card base 6.64:1; accent on base 10.91:1; active text on accent 9.76:1; body text on surface 13.49:1; status text on surface 11.09:1 | Base pairs exceed 4.5:1; rendered gradients and every state still need browser verification |
+| 2.4.7 Focus Visible (AA) | Explicit 3px focus-visible outline; forced-colors override | Implemented; 1.4.11 contrast and manual test pending |
+| 1.4.11 Non-text Contrast (AA) | Focus outline and active-state border are styled; control-state contrast not fully measured | Manual state-by-state verification pending |
 | 2.4.11 Focus Not Obscured (Minimum) (AA) | No fixed overlay; main target has scroll margin | Manual viewport test pending |
-| 2.5.8 Target Size (Minimum) (AA) | View selector buttons are at least 48px high | Meets size dimension; spacing and all controls still require review |
+| 2.5.8 Target Size (Minimum) (AA) | View selector buttons are at least 48px high; brand and skip links have larger clickable areas | Size appears above 24×24 CSS px; spacing and rendered bounds still require review |
 | 1.3.1 Info and Relationships (A) | Landmarks, headings, labelled sections, list semantics, and machine-readable dates | Implemented; screen-reader review pending |
 | 2.2.2 Pause, Stop, Hide (A) | No auto-updating or auto-moving content | No applicable moving content |
 | 2.3.3 Animation from Interactions (AAA) | Motion is limited and reduced-motion preference is respected | Additional safeguard, not an AA requirement |
 
 ### Manual verification still required
 
-- Keyboard-only: Tab and Shift+Tab through the page; activate both view buttons with Enter and Space; verify the active view and focus remain understandable.
-- Screen reader: verify the skip link, main landmark, view selector, expanded state, region labels, headings, date semantics, and subject lists.
+- Keyboard-only: Tab and Shift+Tab through the page; activate both view buttons with Enter and Space; verify the active view and its pressed state remain understandable.
+- Screen reader: verify the skip link, main landmark, view selector, pressed state, region labels, headings, date semantics, and subject lists.
 - Zoom/reflow: 200% and 400% zoom, 320 CSS px viewport, portrait and landscape.
 - Contrast: calculate text and non-text contrast for default, active, hover, focus, and status states; do not infer compliance from appearance.
 - Forced colors: confirm focus and active-view states remain distinguishable.
 - Mobile: touch-target spacing and page reflow on a small Android viewport.
 
 WCAG 2.2 AA is not declared until automated and manual checks have been completed and documented.
+
+
+### Semantic clarification and contrast measurements
+
+- The two view selectors are native toggle buttons, not an ARIA Tabs Pattern implementation. They expose their state with `aria-pressed`, control the corresponding labelled region with `aria-controls`, and retain browser-native Tab/Enter/Space behavior. Arrow-key tablist navigation is therefore not claimed.
+- The inactive region is removed from rendering with the native `hidden` attribute. The regions are labelled by their controlling buttons; they are not additional keyboard tab stops.
+- Contrast ratios were calculated from the literal solid CSS colors using the WCAG relative-luminance formula. These are pair checks, not a complete rendered-page pass. The hub-card gradients, hover/focus/forced-color states, and non-text component boundaries still require browser-level measurement.
+- The status message includes text; the amber status dot is supplementary and does not carry status by color alone.
+- The `#main-content:focus` outline suppression was removed so the browser can retain its default focus indication when the skip link moves focus to the main landmark.
