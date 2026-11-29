@@ -2,8 +2,10 @@
 
 A Rust-first static portal for exam navigation and schedule information at SMK Negeri 1 Mandau.
 
-> **Project status:** Active development. Automatic Vercel Git deployments are disabled in `vercel.json`; no deployment is being performed. The existing protected Preview is a historical source snapshot and does not represent the latest `main` branch.  
-> **Repository:** [TKJ-Team-SMKN1/Ujian-Hub](https://github.com/TKJ-Team-SMKN1/Ujian-Hub)
+> **Project status:** Production deployment is READY. The production release was built from commit `a9279af0e26928ee9168d4fdd129a07e20281531`. Automatic Git-triggered Vercel deployments remain disabled in `vercel.json`; future releases require an explicit deployment action.
+
+- **Production:** https://ujian-hub-smkn1-mandau.vercel.app
+- **Repository:** https://github.com/TKJ-Team-SMKN1/Ujian-Hub
 
 ## Product structure
 
@@ -13,18 +15,19 @@ The website has exactly two primary tabs:
    - Hub Ujian Mata Pelajaran
    - Hub Ujian Kejuruan
 
-   Only exact destinations verified from an authoritative source may be published. The current public Linktree page was inspected on 29 November 2026; its visible profile content contains the heading **KELAS X** but no exam destination buttons. The two hub sections therefore show a verification-pending state instead of fabricated links.
+   Only exact destinations verified from an authoritative source may be published. The inspected Linktree profile contained the heading **KELAS X** but no exam destination buttons, so the hub sections show a verification-pending state instead of fabricated links.
 
 2. **Mapel Ujian** — the subject list and dates from the school-provided Ujian Semester Ganjil 2026/2027 schedule. This tab is informational only: it has no exam-link search, scraping, or link cards.
 
 ## Technical direction
 
-- Rust + Leptos client-side rendering.
+- Rust + Leptos 0.8 client-side rendering.
 - WebAssembly target: `wasm32-unknown-unknown`.
 - Trunk for development and static production builds.
 - Static output in `dist/`; no database, SQL, or application backend.
-- No handwritten JavaScript. The framework/toolchain-generated JavaScript loader is disclosed as generated runtime output.
+- No handwritten JavaScript. Framework/toolchain-generated JavaScript is generated runtime output.
 - Responsive dark UI with visible focus and reduced-motion handling.
+- Static HTML fallback remains available if client-side WebAssembly startup fails.
 
 ## Local development
 
@@ -42,7 +45,7 @@ Build the static site:
 trunk build --release
 ```
 
-The output in `dist/` can be deployed to a static host. Vercel response headers are configured in `vercel.json`; build and deployment settings are documented in [Vercel deployment notes](docs/DEPLOYMENT.md).
+The output in `dist/` can be deployed to a static host. Vercel settings and release records are documented in [Vercel deployment notes](docs/DEPLOYMENT.md).
 
 ## Source of truth
 
@@ -58,7 +61,7 @@ Do not infer missing subjects, dates, class assignments, or destination URLs. Se
 - [Schedule source notes](docs/SCHEDULE.md)
 - [Roadmap](docs/ROADMAP.md)
 - [Accessibility and learning-interface research](docs/RESEARCH.md)
-- [Vercel deployment notes](docs/DEPLOYMENT.md)
+- [Vercel deployment notes and production record](docs/DEPLOYMENT.md)
 
 ## License
 
