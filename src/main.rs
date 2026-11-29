@@ -59,22 +59,69 @@ const EXAM_DAYS: &[ExamDay] = &[
     },
 ];
 
+const fn parse_digits(bytes: &[u8], start: usize, end: usize) -> u32 {
+    let mut value = 0;
+    let mut index = start;
+    while index < end {
+        assert!(bytes[index] >= b'0' && bytes[index] <= b'9');
+        value = value * 10 + (bytes[index] - b'0') as u32;
+        index += 1;
+    }
+    value
+}
 
 const fn date_key(value: &str) -> u32 {
     let bytes = value.as_bytes();
     assert!(bytes.len() == 10);
-    assert!(bytes[4] == b'-' && bytes[7] == b'-');
+    assert!(bytes[4] == b'-');
+    assert!(bytes[7] == b'-');
 
-    let mut key = 0;
-    let mut index = 0;
-    while index < bytes.len() {
-        if index != 4 && index != 7 {
-            assert!(bytes[index] >= b'0' && bytes[index] <= b'9');
-            key = key * 10 + (bytes[index] - b'0') as u32;
-        }
-        index += 1;
-    }
-    key
+    let year = parse_digits(bytes, 0, 4);
+    let month = parse_digits(bytes, 5, 7);
+    let day = parse_digits(bytes, 8, 10);
+
+    assert!(year >= 1);
+    assert!(month >= 1 && month <= 12);
+
+    let leap_year = year % 4 == 0 && (year % 100 != 0 || year % 400 == 0);
+    let days_in_month = match month {
+        2 => if leap_year { 29 } else { 28 },
+        4 | 6 | 9 | 11 => 30,
+        _ => 31,
+    };
+    assert!(day >= 1 && day <= days_in_month);
+
+    year * 10_000 + month * 100 + day
+}
+
+const fn weekday_index(value: &str) -> u32 {
+    let bytes = value.as_bytes();
+    let year = parse_digits(bytes, 0, 4);
+    let month = parse_digits(bytes, 5, 7);
+    let day = parse_digits(bytes, 8, 10);
+    let previous_year = year - 1;
+    let leap_year = year % 4 == 0 && (year % 100 != 0 || year % 400 == 0);
+
+    let days_before_month = match month {
+        1 => 0,
+        2 => 31,
+        3 => 59,
+        4 => 90,
+        5 => 120,
+        6 => 151,
+        7 => 181,
+        8 => 212,
+        9 => 243,
+        10 => 273,
+        11 => 304,
+        12 => 334,
+        _ => panic!("invalid month"),
+    };
+
+    let leap_adjustment = if leap_year && month > 2 { 1 } else { 0 };
+    let days_before_year =
+        previous_year + previous_year / 4 - previous_year / 100 + previous_year / 400;
+    (days_before_year + days_before_month + leap_adjustment + day - 1) % 7
 }
 
 const fn same_text(left: &str, right: &str) -> bool {
@@ -94,13 +141,28 @@ const fn same_text(left: &str, right: &str) -> bool {
     true
 }
 
+const fn weekday_matches(date: &str, weekday: &str) -> bool {
+    match weekday_index(date) {
+        0 => same_text(weekday, "Senin"),
+        1 => same_text(weekday, "Selasa"),
+        2 => same_text(weekday, "Rabu"),
+        3 => same_text(weekday, "Kamis"),
+        4 => same_text(weekday, "Jumat"),
+        5 => same_text(weekday, "Sabtu"),
+        6 => same_text(weekday, "Minggu"),
+        _ => false,
+    }
+}
+
 // Compile-time data checks: invalid schedule records must fail the Rust build.
 const _: () = {
     let mut day_index = 0;
     while day_index < EXAM_DAYS.len() {
         let day = &EXAM_DAYS[day_index];
 
+        assert!(!day.date.is_empty());
         assert!(!day.subjects.is_empty());
+        assert!(weekday_matches(day.iso_date, day.weekday));
 
         if day_index > 0 {
             assert!(date_key(EXAM_DAYS[day_index - 1].iso_date) < date_key(day.iso_date));
