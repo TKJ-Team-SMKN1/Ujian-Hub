@@ -21,6 +21,6 @@ jobs:
       - name: Check formatting
         run: cargo fmt --all -- --check
       - name: Install Trunk
-        run: cargo install --locked trunk
+        run: cargo install --locked trunk --version 0.22.2
       - name: Build static site
         run: trunk build --release
