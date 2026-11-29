@@ -7,12 +7,19 @@ A Rust-first static portal that organizes exam information and links for SMKN 1 
 
 ## Goals
 
-- Rebuild the public-facing exam-link hub as a clear, mobile-first website.
+- Rebuild the public-facing exam hub as a clear, mobile-first website with exactly two primary tabs.
+- **Utama:** show the subject-exam hub and vocational-exam hub, with verified exam destinations where available.
+- **Mapel Ujian:** show only the list of examined subjects and their schedule details; do not search for or display exam links in this tab.
 - Keep application logic overwhelmingly Rust (target: 99% of authored application source).
 - Avoid handwritten JavaScript.
 - Use static hosting; no database, SQL, or application backend is planned.
 - Preserve the destination and meaning of every verified source link.
 - Treat accessibility, responsive behavior, and low-end-device performance as first-class requirements.
+
+## Navigation
+
+1. **Utama** — exam-link hub, separated into Mata Pelajaran and Kejuruan.
+2. **Mapel Ujian** — subject list based on the verified school schedule, without exam-link discovery or link cards.
 
 ## Proposed implementation
 
