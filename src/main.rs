@@ -85,7 +85,13 @@ const fn date_key(value: &str) -> u32 {
 
     let leap_year = year % 4 == 0 && (year % 100 != 0 || year % 400 == 0);
     let days_in_month = match month {
-        2 => if leap_year { 29 } else { 28 },
+        2 => {
+            if leap_year {
+                29
+            } else {
+                28
+            }
+        }
         4 | 6 | 9 | 11 => 30,
         _ => 31,
     };
@@ -161,11 +167,14 @@ const _: () = {
         let day = &EXAM_DAYS[day_index];
 
         assert!(!day.date.is_empty());
+        assert!(date_key(day.iso_date) > 0);
         assert!(!day.subjects.is_empty());
         assert!(weekday_matches(day.iso_date, day.weekday));
 
         if day_index > 0 {
-            assert!(date_key(EXAM_DAYS[day_index - 1].iso_date) < date_key(day.iso_date));
+            assert!(
+                date_key(EXAM_DAYS[day_index - 1].iso_date) < date_key(day.iso_date)
+            );
         }
 
         let mut subject_index = 0;
@@ -174,7 +183,9 @@ const _: () = {
 
             let mut other_index = subject_index + 1;
             while other_index < day.subjects.len() {
-                assert!(!same_text(day.subjects[subject_index], day.subjects[other_index]));
+                assert!(
+                    !same_text(day.subjects[subject_index], day.subjects[other_index])
+                );
                 other_index += 1;
             }
 
