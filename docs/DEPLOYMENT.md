@@ -1,0 +1,34 @@
+# Vercel Deployment
+
+## Hosting model
+
+Ujian-Hub is a static Leptos CSR application. Trunk compiles Rust to WebAssembly and emits the deployable site in `dist/`. Vercel serves those static files; no Vercel Functions, API routes, database, or server runtime are required.
+
+## Project settings
+
+- Framework preset: Other / no framework preset
+- Root directory: repository root
+- Install command: install stable Rust with the `wasm32-unknown-unknown` target, then install Trunk
+- Build command: `$HOME/.cargo/bin/trunk build --release`
+- Output directory: `dist`
+- Production branch: `main`
+
+The Rust install step is required because Vercel's generic static hosting does not itself compile Rust. Keep the toolchain stable and pin Trunk once a tested version is selected.
+
+## Routing and response headers
+
+The app currently has one document route and uses client-side state for the two views. Do not add a catch-all rewrite that serves `index.html` for missing assets: missing JavaScript or WebAssembly must return a real 404, not HTML with a misleading success status.
+
+`vercel.json` adds baseline security headers and asks browsers to revalidate the HTML shell. Hashed Trunk assets can be cached by content hash; confirm the emitted filenames and response headers on a preview before adding immutable cache rules.
+
+No Content Security Policy is set until the generated Trunk bootstrap and WebAssembly loading behavior have been inspected on the deployed output. Do not add broad `unsafe-eval` as a shortcut.
+
+## Release sequence
+
+1. Build from the exact Git commit with stable Rust and Trunk.
+2. Create a Vercel Preview deployment.
+3. Inspect HTTP status, HTML, JavaScript, WebAssembly MIME type, security headers, cache behavior, and asset 404 behavior.
+4. Verify both views, direct refresh, keyboard operation, screen-reader labels, 320 CSS px reflow, 200% text resize, and forced-colors behavior.
+5. Promote to Production only after the preview checks and school content review are complete.
+
+CI status is evidence, not the sole release authority. A failed or unavailable CI run must be diagnosed, but development and manual verification can continue independently. Never describe a build or accessibility check as passed without its actual result.
