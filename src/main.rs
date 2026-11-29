@@ -93,7 +93,7 @@ fn App() -> impl IntoView {
                         id="tab-utama"
                         type="button"
                         aria-controls="panel-utama"
-                        aria-expanded=move || active_tab.get() == Tab::Utama
+                        aria-pressed=move || active_tab.get() == Tab::Utama
                         on:click=move |_| set_active_tab.set(Tab::Utama)
                     >
                         <span class="tab-index">"01"</span>
@@ -105,7 +105,7 @@ fn App() -> impl IntoView {
                         id="tab-mapel"
                         type="button"
                         aria-controls="panel-mapel"
-                        aria-expanded=move || active_tab.get() == Tab::Mapel
+                        aria-pressed=move || active_tab.get() == Tab::Mapel
                         on:click=move |_| set_active_tab.set(Tab::Mapel)
                     >
                         <span class="tab-index">"02"</span>
@@ -117,7 +117,6 @@ fn App() -> impl IntoView {
                     id="panel-utama"
                     class="tab-panel"
                     role="region"
-                    tabindex="0"
                     aria-labelledby="tab-utama"
                     hidden=move || active_tab.get() != Tab::Utama
                 >
@@ -161,7 +160,6 @@ fn App() -> impl IntoView {
                     id="panel-mapel"
                     class="tab-panel"
                     role="region"
-                    tabindex="0"
                     aria-labelledby="tab-mapel"
                     hidden=move || active_tab.get() != Tab::Mapel
                 >
