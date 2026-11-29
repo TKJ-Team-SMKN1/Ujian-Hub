@@ -1,54 +1,60 @@
 # Source Audit — HUB UJIAN SMKN 1 MANDAU
 
-**Status:** Partial; source inventory blocked pending verifiable page access.  
+**Status:** Current public-page capture completed; exam destination inventory is empty at the time checked.  
+**Checked:** 29 November 2026  
 **Target:** https://linktr.ee/kelasxsmkn1mandau
 
-## 1. Verified repository facts
+## 1. Repository facts
 
 - Repository: `TKJ-Team-SMKN1/Ujian-Hub`
 - Visibility: public
 - Default branch: `main`
-- License present: AGPL-3.0
-- Initial repository contents: `LICENSE`
+- License: AGPL-3.0
+- Rust/Leptos application scaffold and static build configuration are committed.
 
-## 2. Source access
+## 2. Linktree page inspection
 
-An automated fetch of the Linktree URL returned HTTP 403 on 2026-11-29. This does not establish that the page is unavailable to ordinary visitors; it only means the current fetch method could not inspect it.
+The public Linktree page was successfully fetched through a live HTML scrape on 29 November 2026.
 
-A prior public-page preview exposed the profile identity and an exam/assessment heading, but did not expose a complete set of destination URLs. Therefore, the inventory below remains **unverified/incomplete**.
+Observed profile content:
+- Profile title: **SMK NEGERI 1 MANDAU**
+- Heading: **ASESMEN SUMATIF AKHIR SEMESTER GANJIL TP. 2026/2027**
+- Visible section heading: **KELAS X**
+- The inspected `links-container` contains the KELAS X heading but no exam destination anchors or button records.
 
-## 3. Required content inventory
+This is a snapshot of the public page at the time checked. It does not prove that links were never present or that the owner has no separate/private list. No destination URL can currently be copied into the new hub without additional source material.
 
-For every source item, record:
+## 3. Destination inventory
 
-| Field | Required evidence |
-|---|---|
-| Display title | Exact visible title |
-| Destination URL | Exact target URL, checked by opening it |
-| Category | Class / subject / announcement / document, only when supported |
-| Audience | Class or group explicitly stated by source |
-| Availability | Current, expired, or unknown after checking destination |
-| Source evidence | Screenshot, source page, or supplied official document |
-| Last checked | Date of verification |
+| Hub category | Verified destinations found | Status |
+|---|---:|---|
+| Hub Ujian Mata Pelajaran | 0 | Waiting for exact source URLs |
+| Hub Ujian Kejuruan | 0 | Waiting for exact source URLs |
 
-Do not create replacement URLs or guess destinations from button labels.
+Do not publish guessed URLs, generic search results, or links inferred from class names. The UI must keep both categories separate and show a neutral verification-pending state until exact URLs are supplied and checked.
 
-## 4. Audit areas
+## 4. Schedule source
+
+The school-provided PDF **JADWAL UJIAN SEMESTER GANJIL 2026.pdf** was read across all three pages. The document identifies the school year as 2026/2027 and is dated 28 November 2026. The exam schedule runs from 30 November through 7 December 2026, with no exam listed on 6 December.
+
+The student-facing subject list is recorded separately in [SCHEDULE.md](SCHEDULE.md). Teacher initials and class-by-class assignments are intentionally excluded from the current Mapel Ujian tab because the requested tab is only a subject/date list.
+
+## 5. Audit areas
 
 - **Content integrity:** exact labels, ordering, categories, and destinations.
-- **Navigation:** number of steps to reach a resource; clear return path.
-- **Mobile UX:** readable text, touch target size, responsive layout.
+- **Navigation:** two clear tabs; separate general-subject and vocational hubs.
+- **Mobile UX:** readable text, responsive layout, touch target size.
 - **Accessibility:** semantic structure, keyboard operation, focus visibility, contrast, reduced motion, and screen-reader names.
-- **Performance:** initial transfer size, WASM loading, font strategy, and behavior on constrained devices.
-- **Reliability:** broken links, redirects, external destination behavior, and graceful errors.
-- **Privacy:** avoid collecting student identifiers or exam responses; this portal is a navigation hub, not an exam platform.
+- **Performance:** WASM transfer size, initial loading behavior, fonts, and constrained-device performance.
+- **Reliability:** broken links, redirects, external destination behavior, and graceful empty states.
+- **Privacy:** do not collect student identifiers, credentials, or exam responses.
 
-## 5. Evidence still needed
+## 6. Remaining evidence needed
 
-1. Complete list of Linktree buttons and exact URLs. A full-page screenshot plus copied link URLs is acceptable.
-2. School-provided schedule PDF and any supporting notices in their original form.
-3. Confirmation of which items are still active for the intended exam period.
+1. Exact exam URLs for the two Utama hub categories, if these exist outside the currently visible Linktree page.
+2. Confirmation from the page owner if the empty KELAS X Linktree section is intentional or temporarily incomplete.
+3. Manual browser and device testing after the first successful CI build.
 
-## 6. Audit rule
+## 7. Audit rule
 
 Separate facts taken from source documents from implementation recommendations. If a source does not support a detail, mark it unknown and request verification rather than silently filling the gap.
