@@ -2,7 +2,7 @@
 
 A Rust-first static portal for exam navigation and schedule information at SMK Negeri 1 Mandau.
 
-> **Project status:** Rust/Leptos CSR Preview is deployed and build-ready on Vercel. Production promotion remains pending browser-level and content verification.  
+> **Project status:** Active development. Automatic Vercel Git deployments are disabled in `vercel.json`; no deployment is being performed. The existing protected Preview is a historical source snapshot and does not represent the latest `main` branch.  
 > **Repository:** [TKJ-Team-SMKN1/Ujian-Hub](https://github.com/TKJ-Team-SMKN1/Ujian-Hub)
 
 ## Product structure
