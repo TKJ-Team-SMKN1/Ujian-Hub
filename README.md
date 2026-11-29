@@ -42,7 +42,7 @@ Build the static site:
 trunk build --release
 ```
 
-The output in `dist/` can be deployed to a static host. Netlify build configuration is included in `netlify.toml`.
+The output in `dist/` can be deployed to a static host. Vercel build configuration is included in `Vercel.toml`.
 
 ## Source of truth
 
