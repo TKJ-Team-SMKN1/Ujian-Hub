@@ -353,7 +353,10 @@ fn main() {
         .dyn_into::<web_sys::HtmlElement>()
         .expect("#app-root must be an HTML element");
 
-    // Keep the static HTML fallback visible until the WASM app is ready.
-    app_root.set_inner_html("");
-    leptos::mount::mount_to(app_root, App).forget();
+    // Mount first; hide the fallback only after the Leptos view is created.
+    let mount_handle = leptos::mount::mount_to(app_root, App);
+    if let Some(fallback) = document.get_element_by_id("static-fallback") {
+        let _ = fallback.set_attribute("hidden", "");
+    }
+    mount_handle.forget();
 }
