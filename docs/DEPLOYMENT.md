@@ -1,5 +1,11 @@
 # Vercel Deployment
 
+## Development deployment freeze
+
+As of 29 November 2026, the root `vercel.json` sets `git.deploymentEnabled` to `false`, disabling automatic Git-triggered deployments for all branches. This does not disable GitHub Actions CI and does not itself prevent manual, CLI, API, or dashboard deployments. No deployment is authorized during this development phase. The previously recorded Preview is a historical source snapshot; it does not automatically update with current Git commits.
+
+Official reference: [Vercel Git Configuration — Turning off all automatic deployments](https://vercel.com/docs/project-configuration/git-configuration#turning-off-all-automatic-deployments).
+
 ## Hosting model
 
 Ujian-Hub is a static Leptos CSR application. Trunk compiles Rust to WebAssembly and emits the deployable site in `dist/`. Vercel serves those static files; no Vercel Functions, API routes, database, or server runtime are required.
