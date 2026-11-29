@@ -9,6 +9,7 @@ enum Tab {
 #[derive(Clone, Copy)]
 struct ExamDay {
     date: &'static str,
+    iso_date: &'static str,
     weekday: &'static str,
     subjects: &'static [&'static str],
 }
@@ -16,36 +17,43 @@ struct ExamDay {
 const EXAM_DAYS: &[ExamDay] = &[
     ExamDay {
         date: "30 November 2026",
+        iso_date: "2026-11-30",
         weekday: "Senin",
         subjects: &["Pendidikan Agama", "ABM", "Pendidikan Pancasila"],
     },
     ExamDay {
         date: "1 Desember 2026",
+        iso_date: "2026-12-01",
         weekday: "Selasa",
         subjects: &["Bahasa Indonesia", "Matematika"],
     },
     ExamDay {
         date: "2 Desember 2026",
+        iso_date: "2026-12-02",
         weekday: "Rabu",
         subjects: &["Sejarah Indonesia", "Bahasa Inggris"],
     },
     ExamDay {
         date: "3 Desember 2026",
+        iso_date: "2026-12-03",
         weekday: "Kamis",
         subjects: &["PJOK", "BMR"],
     },
     ExamDay {
         date: "4 Desember 2026",
+        iso_date: "2026-12-04",
         weekday: "Jumat",
         subjects: &["Seni Budaya", "KIW", "Informatika", "MPP"],
     },
     ExamDay {
         date: "5 Desember 2026",
+        iso_date: "2026-12-05",
         weekday: "Sabtu",
         subjects: &["DDPK", "KK", "IPAS", "Pendidikan Agama"],
     },
     ExamDay {
         date: "7 Desember 2026",
+        iso_date: "2026-12-07",
         weekday: "Senin",
         subjects: &["KKA"],
     },
@@ -57,6 +65,7 @@ fn App() -> impl IntoView {
 
     view! {
         <div class="app-shell">
+            <a class="skip-link" href="#main-content">"Lewati ke konten utama"</a>
             <header class="site-header">
                 <a class="brand" href="/" aria-label="HUB UJIAN SMKN 1 MANDAU">
                     <span class="brand-mark" aria-hidden="true">"UH"</span>
@@ -68,7 +77,7 @@ fn App() -> impl IntoView {
                 <span class="session-label">"SEMESTER GANJIL 2026/2027"</span>
             </header>
 
-            <main>
+            <main id="main-content">
                 <section class="hero" aria-labelledby="page-title">
                     <p class="eyebrow">"PUSAT INFORMASI ASESMEN"</p>
                     <h1 id="page-title">"Satu tempat untuk informasi ujian."</h1>
@@ -169,7 +178,7 @@ fn App() -> impl IntoView {
                                 <article class="schedule-day">
                                     <div class="date-block">
                                         <span class="weekday">{day.weekday}</span>
-                                        <strong>{day.date}</strong>
+                                        <time datetime=day.iso_date><strong>{day.date}</strong></time>
                                     </div>
                                     <ul class="subject-list">
                                         {day.subjects.iter().map(|subject| view! {
