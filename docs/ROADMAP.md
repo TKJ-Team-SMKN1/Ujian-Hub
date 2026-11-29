@@ -1,49 +1,48 @@
 # Development Roadmap
 
 ## M0 — Source audit
-- [ ] Capture the complete original Linktree content.
+- [x] Record the visible original Linktree content and its current KELAS X section.
 - [ ] Verify every destination URL intended for the **Utama** tab.
-- [ ] Review the school-provided schedule PDF and notices for the **Mapel Ujian** tab.
-- [ ] Record unknown or expired items without guessing.
-- [ ] Keep subject-list data separate from exam-link data.
+- [x] Transcribe the school-provided schedule into a separate source note.
+- [x] Record unknown or unavailable items without guessing.
+- [x] Keep subject-list data separate from exam-link data.
 
 ## M1 — Technical proof of concept
-- [ ] Test Leptos with a static deployment pipeline.
-- [ ] Verify Rust/WASM build on CI.
-- [ ] Confirm no handwritten JavaScript.
-- [ ] Measure bundle size and mobile loading.
-- [ ] Record framework/build decisions.
+- [x] Implement Leptos client-side rendering with Trunk.
+- [x] Configure the `wasm32-unknown-unknown` target.
+- [x] Keep application behavior and state in Rust; no handwritten JavaScript.
+- [ ] Verify a complete clean Rust/WASM build on a deployment environment.
+- [ ] Measure generated bundle size and mobile loading on representative devices.
 
 ## M2 — Information architecture and design
-- [ ] Implement exactly two primary tabs: **Utama** and **Mapel Ujian**.
-- [ ] Design Utama with two sections: **Hub Ujian Mata Pelajaran** and **Hub Ujian Kejuruan**.
-- [ ] Design Mapel Ujian as a schedule-based subject list only, with no exam-link search or link cards.
-- [ ] Create responsive mobile-first layout.
-- [ ] Define accessible color, typography, focus, and motion tokens.
-- [ ] Review with keyboard and screen-reader workflows.
+- [x] Implement exactly two primary views: **Utama** and **Mapel Ujian**.
+- [x] Separate the two exam hubs: **Hub Ujian Mata Pelajaran** and **Hub Ujian Kejuruan**.
+- [x] Keep **Mapel Ujian** as a subject/date list with no link search or link cards.
+- [x] Implement a responsive mobile-first layout and narrow-screen wrapping.
+- [x] Add visible focus, reduced-motion support, and native toggle semantics.
+- [ ] Complete keyboard, screen-reader, forced-colors, and zoom/reflow review.
 
 ## M3 — Implementation
-- [ ] Build reusable Rust UI components.
-- [ ] Add verified exam destinations only to the Utama tab.
-- [ ] Add verified subject and schedule data to the Mapel Ujian tab.
-- [ ] Add clear external-link behavior in Utama.
-- [ ] Add empty, unavailable, and error states.
+- [x] Implement the primary interface and schedule rendering in Rust/Leptos.
+- [x] Add compile-time validation for ISO dates, real calendar dates, weekdays, ordering, and duplicate subjects per day.
+- [x] Add explicit unverified-link states to both hubs.
+- [ ] Add external destinations only after authoritative URLs are supplied and verified.
 
 ## M4 — Quality assurance
-- [ ] Validate all links shown in Utama.
-- [ ] Confirm Mapel Ujian contains no exam-link lookup or link cards.
-- [ ] Test responsive breakpoints.
-- [ ] Test keyboard-only navigation and tab semantics.
-- [ ] Run accessibility checks and manual review.
-- [ ] Test current Chrome/Firefox mobile and desktop.
-- [ ] Measure performance on constrained hardware.
+- [x] Record the current accessibility implementation review and known gaps.
+- [x] Add baseline contrast measurements for solid color pairs.
+- [ ] Verify all applicable WCAG 2.2 A/AA criteria in the rendered deployment.
+- [ ] Test 320 CSS px reflow and 200% text resizing.
+- [ ] Test keyboard-only operation, screen-reader output, and forced-colors mode.
+- [ ] Measure performance and asset transfer on a constrained Android device.
 
 ## M5 — Deployment
-- [ ] Configure static hosting.
-- [ ] Validate preview deployment.
-- [ ] Verify production URLs and redirects.
-- [ ] Publish release notes and source attribution.
+- [x] Set Vercel as the sole hosting target; remove Netlify configuration.
+- [x] Add Vercel response-header configuration and deployment documentation.
+- [ ] Create and validate a Vercel Preview deployment.
+- [ ] Verify WASM MIME, asset 404 behavior, cache headers, and browser loading.
+- [ ] Promote to Production after Preview and content verification.
 
 ## Working rule
 
-Do not mark a milestone complete without evidence (commit, test output, source inventory, or deployment URL).
+CI is one source of evidence, not the sole release authority. Continue code review, source validation, accessibility review, and deployment preparation independently when CI is delayed or failing. Never mark a check as passed without evidence.
