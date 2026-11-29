@@ -37,3 +37,14 @@ CI status is evidence, not the sole release authority. A failed or unavailable C
 ## Git integration status
 
 The Vercel project is currently not linked to GitHub. The initial Preview deployment is a source-file snapshot tied to the recorded repository commit. This avoids an automatic Production deployment while the first build and browser checks are pending. Once Preview is accepted, connect the GitHub repository in Vercel and set `main` as the production branch to enable normal commit-driven deployments.
+
+
+## Current Preview deployment
+
+- Project: `ujian-hub-smkn1-mandau`
+- Deployment: `dpl_2MZAXq5snGd36wrFzvE2qz1UhyuU`
+- State: `READY` (Preview)
+- URL: https://ujian-hub-smkn1-mandau-eh95mda7f-hypergarudas-projects.vercel.app
+- Source commit: `eda62648e554126f110ffe5395a96b39a62b3bac`
+- The team has SSO protection enabled for Preview deployments. The project is not connected to GitHub; this deployment was uploaded as a source snapshot.
+- No Production deployment or custom domain has been created.
