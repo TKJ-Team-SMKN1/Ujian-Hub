@@ -97,3 +97,12 @@ WCAG 2.2 AA is not declared until automated and manual checks have been complete
 - Contrast ratios were calculated from the literal solid CSS colors using the WCAG relative-luminance formula. These are pair checks, not a complete rendered-page pass. The hub-card gradients, hover/focus/forced-color states, and non-text component boundaries still require browser-level measurement.
 - The status message includes text; the amber status dot is supplementary and does not carry status by color alone.
 - The `#main-content:focus` outline suppression was removed so the browser can retain its default focus indication when the skip link moves focus to the main landmark.
+
+
+## 9. Updated implementation and release review — 29 November 2026
+
+- Rust compile-time schedule checks now validate date syntax, calendar month/day ranges including leap years, weekday/date agreement, chronological ordering, non-empty subject names, and duplicate subjects within a day.
+- The narrow-screen stylesheet now allows section headings and metadata to wrap and reduces decorative tab-index labels on very small screens. The skip-link destination receives an explicit visible focus outline.
+- The Vercel static-hosting configuration applies baseline security headers and disables long-lived browser caching for the HTML shell. No catch-all SPA rewrite is configured, so missing assets are not rewritten to HTML.
+- A Vercel Preview deployment and browser-level verification are still required. The project has not been declared WCAG 2.2 AA conformant.
+- The latest previously observed GitHub Actions run failed at the formatting step; this was not a successful build. The source has since been reformatted, and the next build result must be assessed independently.
