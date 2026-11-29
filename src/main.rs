@@ -77,7 +77,7 @@ fn App() -> impl IntoView {
                 <span class="session-label">"SEMESTER GANJIL 2026/2027"</span>
             </header>
 
-            <main id="main-content">
+            <main id="main-content" tabindex="-1">
                 <section class="hero" aria-labelledby="page-title">
                     <p class="eyebrow">"PUSAT INFORMASI ASESMEN"</p>
                     <h1 id="page-title">"Satu tempat untuk informasi ujian."</h1>
@@ -86,14 +86,14 @@ fn App() -> impl IntoView {
                     </p>
                 </section>
 
-                <nav class="tab-list" aria-label="Navigasi utama">
+                <nav class="tab-list" aria-label="Pilihan tampilan">
                     <button
                         class="tab-button"
                         class:active=move || active_tab.get() == Tab::Utama
                         id="tab-utama"
                         type="button"
                         aria-controls="panel-utama"
-                        aria-pressed=move || active_tab.get() == Tab::Utama
+                        aria-expanded=move || active_tab.get() == Tab::Utama
                         on:click=move |_| set_active_tab.set(Tab::Utama)
                     >
                         <span class="tab-index">"01"</span>
@@ -105,7 +105,7 @@ fn App() -> impl IntoView {
                         id="tab-mapel"
                         type="button"
                         aria-controls="panel-mapel"
-                        aria-pressed=move || active_tab.get() == Tab::Mapel
+                        aria-expanded=move || active_tab.get() == Tab::Mapel
                         on:click=move |_| set_active_tab.set(Tab::Mapel)
                     >
                         <span class="tab-index">"02"</span>
@@ -116,6 +116,8 @@ fn App() -> impl IntoView {
                 <section
                     id="panel-utama"
                     class="tab-panel"
+                    role="region"
+                    tabindex="0"
                     aria-labelledby="tab-utama"
                     hidden=move || active_tab.get() != Tab::Utama
                 >
@@ -158,6 +160,8 @@ fn App() -> impl IntoView {
                 <section
                     id="panel-mapel"
                     class="tab-panel"
+                    role="region"
+                    tabindex="0"
                     aria-labelledby="tab-mapel"
                     hidden=move || active_tab.get() != Tab::Mapel
                 >
