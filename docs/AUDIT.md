@@ -106,3 +106,8 @@ WCAG 2.2 AA is not declared until automated and manual checks have been complete
 - The Vercel static-hosting configuration applies baseline security headers and disables long-lived browser caching for the HTML shell. No catch-all SPA rewrite is configured, so missing assets are not rewritten to HTML.
 - A Vercel Preview deployment and browser-level verification are still required. The project has not been declared WCAG 2.2 AA conformant.
 - The latest previously observed GitHub Actions run failed at the formatting step; this was not a successful build. The source has since been reformatted, and the next build result must be assessed independently.
+
+
+## 10. WebAssembly release metadata
+
+The first Vercel Preview build completed, but Trunk reported that `strip = true` removed the Wasm `target_features` custom section used by wasm-bindgen for feature detection. The release profile now uses `strip = "debuginfo"` to avoid stripping that metadata. Rebuild and inspect the final Trunk output before any Production promotion.
